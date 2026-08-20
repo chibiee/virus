@@ -1,0 +1,512 @@
+/* ===================================================
+   1. GLOBAL STYLES & COLOR VARIABLES
+   =================================================== */
+:root {
+  --bg-primary: #eaf4ed;       /* Light pastel green background */
+  --bg-secondary: #f4f9f5;     /* Soft mint white */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --text-main: #2d3b32;        /* Soft dark forest black */
+  --text-muted: #5e7365;       /* Muted sage text */
+  --accent-green: #6ca079;     /* Main lightish green */
+  --accent-hover: #578a63;     /* Slightly darker green for hover */
+  --accent-soft: #c8e2d0;      /* Gentle highlight green */
+  --danger-soft: #f2a8a8;      /* Soft red/pink for No button */
+  --shadow-soft: 0 10px 30px rgba(75, 107, 78, 0.08);
+  --shadow-card: 0 15px 35px rgba(0, 0, 0, 0.05);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: 
+    linear-gradient(rgba(234, 244, 237, 0.65), rgba(226, 240, 230, 0.65)),
+    url('images/pusheen.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* Background floating decorations */
+.bg-decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    radial-gradient(var(--accent-soft) 1px, transparent 1px),
+    radial-gradient(var(--accent-soft) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  opacity: 0.3;
+}
+
+/* ===================================================
+   2. SECTION 1: LANDING SCREEN
+   =================================================== */
+.landing-screen {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.landing-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 2px solid #ffffff;
+  padding: 40px 30px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  /* Gentle, slow entry for landing screen */
+  animation: gentleFadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mascot-container {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.pusheen-gif {
+  max-width: 180px;
+  height: auto;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}
+
+.landing-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.8rem;
+  color: var(--accent-green);
+  margin-bottom: 10px;
+}
+
+.landing-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+/* Dynamic Button Area */
+.button-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  min-height: 80px;
+}
+
+.btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  outline: none;
+}
+
+.btn-okay {
+  background-color: var(--accent-green);
+  color: #ffffff;
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 20px rgba(108, 160, 121, 0.35);
+  z-index: 2;
+}
+
+.btn-okay:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.btn-no {
+  background-color: #ffffff;
+  color: var(--text-muted);
+  border: 2px solid var(--accent-soft);
+  padding: 12px 24px;
+  font-size: 1rem;
+}
+
+.btn-no:hover {
+  background-color: #fff0f0;
+  border-color: var(--danger-soft);
+  color: #d9534f;
+}
+
+/* ===================================================
+   3. SECTION 2: SURPRISE CONTENT CONTAINER
+   =================================================== */
+.surprise-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 20px 0;
+}
+
+.surprise-container.hidden {
+  display: none !important;
+}
+
+.surprise-header {
+  text-align: center;
+  background: var(--card-bg);
+  padding: 30px 20px;
+  border-radius: var(--radius-lg);
+  border: 2px solid #ffffff;
+  box-shadow: var(--shadow-card);
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 16px;
+  border-radius: 30px;
+  margin-bottom: 12px;
+}
+
+.main-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  color: var(--accent-green);
+  margin-bottom: 8px;
+}
+
+.sweet-note {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Cards Layout */
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 2px solid #ffffff;
+  border-radius: var(--radius-md);
+  padding: 25px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-icon {
+  width: 45px;
+  height: 45px;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.cute-list {
+  list-style: none;
+}
+
+.cute-list li {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--accent-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cute-list li:last-child {
+  border-bottom: none;
+}
+
+/* ===================================================
+   4. SECTION 3: PHOTOBOOTH FILMSTRIP
+   =================================================== */
+.photobooth-section {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 30px 20px;
+  border: 2px solid #ffffff;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.photobooth-header h2 {
+  font-family: 'Pacifico', cursive;
+  color: var(--accent-green);
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.photobooth-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
+
+/* Filmstrip Frame */
+.photobooth-strip {
+  background: #1e2420;
+  padding: 20px 15px;
+  border-radius: var(--radius-sm);
+  max-width: 320px;
+  margin: 0 auto;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+/* Tape Decor */
+.tape-dispenser {
+  width: 90px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.5);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  z-index: 3;
+}
+
+.tape-top {
+  top: -12px;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.tape-bottom {
+  bottom: -12px;
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.photo-frame {
+  background: #ffffff;
+  padding: 10px 10px 15px 10px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 2px;
+  background-color: var(--accent-soft);
+  display: block;
+}
+
+.photo-caption {
+  font-family: 'Pacifico', cursive;
+  display: block;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #333333;
+}
+
+.strip-footer {
+  color: #8fa194;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.surprise-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 10px 0;
+}
+
+/* ===================================================
+   5. STAGGER ENTRY ANIMATION CLASSES (ULTRA SLOW & GENTLE)
+   =================================================== */
+@keyframes gentleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Bagal: 1.8s transition para sobrang floaty ng pagpasok */
+.card-stagger {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-stagger.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Landing card animation gawing 2.0 seconds */
+.landing-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 2px solid #ffffff;
+  padding: 40px 30px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  animation: gentleFadeIn 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+/* ===================================================
+   6. CLOSING BUTTON & TYPING MODAL
+   =================================================== */
+.closing-section {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.btn-closing {
+  background-color: var(--accent-soft);
+  color: var(--text-main);
+  border: 2px solid var(--accent-green);
+  padding: 14px 28px;
+  font-size: 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-closing:hover {
+  background-color: var(--accent-green);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.message-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 20px;
+  transition: opacity 0.5s ease;
+}
+
+.message-modal.hidden {
+  display: none !important;
+}
+
+.message-modal-content {
+  background: var(--card-bg);
+  border: 2px solid #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 30px 20px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.typing-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.typing-card {
+  background: #ffffff;
+  border: 2px solid var(--accent-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 1.05rem;
+  color: var(--text-main);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: gentleFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.typing-cursor {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--accent-green);
+  animation: blink 0.7s infinite;
+  margin-left: 4px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hidden-btn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.show-btn {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}

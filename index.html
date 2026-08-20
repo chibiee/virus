@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Surprise for You! 🐾</title>
+  
+  <!-- Cute Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <audio id="bgMusic" loop>
+  <source src="musics/Solace.mp3" type="audio/mpeg">
+</audio>
+
+  <!--==================================== 
+  Floating Background Elements 
+  ========================================-->
+  <div class="bg-decorations" id="bgDecorations"></div>
+
+  <!--==================================== 
+  SECTION 1: LANDING SCREEN 
+  ========================================-->
+  <main class="landing-screen" id="landingScreen">
+    <div class="landing-card">
+      <div class="mascot-container">
+        <!-- Reliable direct Pusheen GIF link -->
+        <img src="https://media.tenor.com/2mC1qE350aAAAAAC/pusheen-cat.gif" alt="Cute Pusheen Cat" class="pusheen-gif" id="pusheenImg" />
+      </div>
+
+      <h1 class="landing-title">Please don't say no... 🥺✨</h1>
+      <p class="landing-subtitle">I have a cute little surprise waiting for you!</p>
+
+      <div class="button-group">
+        <button id="okayBtn" class="btn btn-okay">
+          <i class="fa-solid fa-heart"></i> OKAY!
+        </button>
+        <button id="noBtn" class="btn btn-no">
+          NO 🙈
+        </button>
+      </div>
+    </div>
+  </main>
+
+
+  <!--===============================
+   SECTION 2: SURPRISE CONTENT 
+   ==================================-->
+  <div class="surprise-container hidden" id="surpriseContent">
+
+    <header class="surprise-header">
+      <span class="badge">YAY!!!! You said yes!</span>
+      <h1 class="main-title">Made special for ya 💚</h1>
+      <p class="sweet-note">Here are few reasons why you are so special to me...</p>
+    </header>
+
+    <section class="content-grid">
+      <div class="card card-stagger">
+        <div class="card-icon"><i class="fa-solid fa-paw"></i></div>
+        <h3>A little Note</h3>
+        <p>just a small reminder that you bring me so much warmth and happiness wherever you go. stay as sweet and bright as you are heueheuhe
+          and i like your pressence:>
+        </p>
+      </div>
+
+      <div class="card card-stagger">
+        <div class="card-icon"><i class="fa-solid fa-star"></i></div>
+        <h3>Favorite Things</h3>
+        <ul class="cute-list">
+          <li>Cute things like pusheen</li>
+          <li>Romance</li>
+          <li>Lightish green, black</li>
+          <li>melon juice</li>
+        </ul>
+      </div>
+    </section>
+
+    <!--=============================
+     SECTION 3: PHOTOBOOTH 
+     ===============================-->
+    <section class="photobooth-section card-stagger">
+      <div class="photobooth-header">
+        <h2><i class="fa-solid fa-camera-retro"></i> ZAINOSAUR SPOTTED</h2>
+        <p>Cute moments</p>
+      </div>
+
+      <div class="photobooth-strip">
+        <div class="tape-dispenser tape-top"></div>
+        
+        <div class="photo-frame">
+          <img src="images/zaii.jpg" alt="Picture 1" id="photo1">
+          <span class="photo-caption">Moments ✨</span>
+        </div>
+
+        <div class="photo-frame">   
+          <img src="images/zaii2.jpg" alt="Picture 2" id="photo2">
+          <span class="photo-caption">Smile 😊</span>
+        </div>
+
+        <div class="photo-frame">
+          <img src="images/zaii3.jpg" alt="Picture 3" id="photo3">
+          <span class="photo-caption">Cutest 🌿</span>
+        </div>
+
+        <div class="photo-frame">
+          <img src="images/zaii4.jpg" alt="Picture 4" id="photo4">
+          <span class="photo-caption">SO OA 💚</span>
+        </div>
+
+        <div class="strip-footer">
+          <p>✦ PUSHEEN & CO. PHOTOBOOTH ✦</p>
+        </div>
+        <div class="tape-dispenser tape-bottom"></div>
+      </div>
+    </section>
+
+
+
+    <!-- SECTION 4: CLOSING BUTTON -->
+    <div class="closing-section card-stagger">
+      <button id="closingBtn" class="btn btn-closing">
+        <i class="fa-solid fa-envelope-open-text"></i> One last thing... ✨
+      </button>
+    </div>
+
+    <footer class="surprise-footer card-stagger">
+      <p>Made with 💚 and lots of love</p>
+    </footer>
+
+  </div>
+
+  <!-- POP-UP MESSAGE MODAL -->
+  <!-- POP-UP MESSAGE MODAL -->
+  <div class="message-modal hidden" id="messageModal">
+    <div class="message-modal-content">
+      <div class="typing-container">
+        <p class="typing-text" id="typingText"></p>
+        <span class="typing-cursor">|</span>
+      </div>
+      <button id="closeModalBtn" class="btn btn-okay hidden-btn">Close 💚</button>
+    </div>
+  </div>
+
+
+
+    
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
